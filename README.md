@@ -5,8 +5,8 @@ Start with a safe diagnostic report before installing anything.
 
 [Русская документация](README.ru.md)
 
-**Status:** early prototype (0.1.0). Linux diagnostic utility only; no automated
-installation, firmware flashing, or production-ready service profiles yet.
+**Status:** early prototype (0.2.0). Read-only Linux diagnostics, disk geometry
+review and an estimated service budget; no installation or firmware flashing yet.
 
 ## Why this project?
 
@@ -21,6 +21,8 @@ Requirements: Linux, Python 3.10+. No pip packages or root access.
 ```sh
 python3 doctor.py
 python3 doctor.py --json
+python3 -B homelab.py report
+python3 -B homelab.py plan mosquitto adguard-home uptime-kuma node-red
 ```
 
 The report reads local Linux metadata, identifies root storage when possible
@@ -28,6 +30,22 @@ The report reads local Linux metadata, identifies root storage when possible
 network addresses, hostnames, serial numbers, credentials or application
 configuration. It does not use the network, install packages, mount disks or
 modify boot media. Review any report before posting publicly.
+
+## Hardware report and service planning
+
+The hardware report reads the board model and selected block-device partition
+geometry from Linux metadata, without opening device files. It flags possible
+partition overlaps or boundaries outside the reported disk size. Such flags
+need investigation; they do not prove corruption (for example, legacy
+extended partitions can overlap their logical children).
+
+The service planner estimates *additional* RAM and initial root-disk usage,
+leaving 256 MiB RAM and 2 GiB free disk as planning reserves. Its figures are
+illustrative, not measured requirements or a compatibility guarantee. It
+does not count swap as available RAM, detect installed services, account for
+all dependencies or install anything. Review actual workload and data growth.
+
+See the [hardware validation checklist](docs/hardware-validation.md).
 
 ## Scope and compatibility
 
@@ -43,7 +61,8 @@ synthetic Linux filesystem fixtures; they are not proof of hardware support.
 - [x] Automated unit tests
 - [ ] Physical-device test reports and compatibility matrix
 - [ ] Safe backups and USB boot checklist
-- [ ] Resource-aware service profiles: AdGuard Home, MQTT, Uptime Kuma, Node-RED
+- [x] Estimated resource planner (no installation)
+- [ ] Resource-aware service deployment profiles: AdGuard Home, MQTT, Uptime Kuma, Node-RED
 - [ ] Optional Home Assistant / Matter and local voice assistant profiles
 - [ ] Guided installer with dry-run, explicit confirmation and rollback
 
