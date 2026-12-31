@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.img
+*.img.gz
+*.qcow2
+reports/
+backups/
